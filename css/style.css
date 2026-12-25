@@ -1,0 +1,296 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --surface-hover: #334155;
+
+    --primary: #3b82f6;
+    --success: #22c55e;
+    --danger: #ef4444;
+
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+
+    --border: #334155;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 240px;
+    background-color: #111827;
+    padding: 30px 20px;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar h1 {
+    color: var(--primary);
+    margin-bottom: 40px;
+    font-size: 26px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar span {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    margin-bottom: 35px;
+}
+
+.dashboard h2,
+.form-section h2,
+.table-section h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* CARDS */
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.card span {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.card h3 {
+    font-size: 26px;
+    margin: 15px 0 8px;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* FORMULÁRIO */
+
+.form-section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+#form-produto {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.input-group input {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 8px;
+    color: var(--text);
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+}
+
+#btn-cadastrar {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    align-self: end;
+    transition: 0.2s;
+}
+
+#btn-cadastrar:hover {
+    background-color: #2563eb;
+}
+
+/* TABELA */
+
+.table-section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    #form-produto {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 160px;
+        padding: 20px 10px;
+    }
+
+    .main-content {
+        padding: 18px 12px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    #form-produto {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+}
+
+/* BOTÕES DA TABELA */
+
+td button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+td button:first-child {
+    background-color: #2563eb;
+    color: white;
+}
+
+td button:last-child {
+    background-color: #dc2626;
+    color: white;
+}
+
+td button:hover {
+    opacity: 0.8;
+}
