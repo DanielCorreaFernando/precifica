@@ -17,6 +17,13 @@ const faturamento = document.getElementById("faturamento");
 
 const lucro = document.getElementById("lucro");
 
+const formatarMoeda = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+});
+
+const btnCancelar = document.getElementById("btn-cancelar");
+
 // LISTA DE PRODUTOS
 
 let produtos = JSON.parse(localStorage.getItem("produtos")) || [];
@@ -48,23 +55,37 @@ function renderizarProdutos() {
 
         const linha = document.createElement("tr");
 
-        linha.innerHTML = `
-            <td>${produto.nome}</td>
-            <td>R$ ${produto.custo.toFixed(2)}</td>
-            <td>R$ ${produto.venda.toFixed(2)}</td>
-            <td>R$ ${(produto.venda - produto.custo).toFixed(2)}</td>
-            <td>${(((produto.venda - produto.custo) / produto.venda) * 100).toFixed(2)}%</td>
+       const colunaNome = document.createElement("td");
+colunaNome.textContent = produto.nome;
 
-            <td>
-                <button onclick="editarProduto(${produto.id})">
-                    Editar
-                </button>
+const colunaCusto = document.createElement("td");
+colunaCusto.textContent = formatarMoeda.format(produto.custo);
 
-                <button onclick="excluirProduto(${produto.id})">
-                    Excluir
-                </button>
-            </td>
-        `;
+const colunaVenda = document.createElement("td");
+colunaVenda.textContent = formatarMoeda.format(produto.venda);
+
+const colunaLucro = document.createElement("td");
+colunaLucro.textContent = formatarMoeda.format(produto.venda - produto.custo);
+
+const colunaMargem = document.createElement("td");
+colunaMargem.textContent =
+    (((produto.venda - produto.custo) / produto.venda) * 100).toFixed(2) + "%";
+
+const colunaAcoes = document.createElement("td");
+
+colunaAcoes.innerHTML = `
+    <button onclick="editarProduto(${produto.id})">Editar</button>
+    <button onclick="excluirProduto(${produto.id})">Excluir</button>
+`;
+
+linha.append(
+    colunaNome,
+    colunaCusto,
+    colunaVenda,
+    colunaLucro,
+    colunaMargem,
+    colunaAcoes
+);
 
         listaProdutos.appendChild(linha);
 
@@ -86,15 +107,9 @@ function atualizarIndicadores() {
 
     totalProdutos.textContent = quantidade;
 
-    faturamento.textContent = totalVendas.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+    faturamento.textContent = formatarMoeda.format(totalVendas);
 
-    lucro.textContent = totalLucro.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+lucro.textContent = formatarMoeda.format(totalLucro);
 
 }
 
@@ -116,8 +131,25 @@ function editarProduto(id) {
 
     document.getElementById("btn-cadastrar").textContent =
         "Salvar alterações";
+    document.getElementById("btn-cancelar").style.display = "inline-block";
+    btnCancelar.style.display = "inline-block";
+
+    // CANCELAR EDIÇÃO
+}
+function cancelarEdicao() {
+
+    idEditando = null;
+
+    form.reset();
+
+    document.getElementById("btn-cadastrar").textContent =
+        "Adicionar produto";
+
+    btnCancelar.style.display = "none";
 
 }
+
+btnCancelar.addEventListener("click", cancelarEdicao);
 
 // EXCLUIR PRODUTO
 
@@ -161,6 +193,11 @@ form.addEventListener("submit", function(event) {
         alert("Preencha os campos corretamente.");
         return;
     }
+
+    if (venda <= custo) {
+    alert("Atenção: o preço de venda deve ser maior que o custo.");
+    return;
+}
 
     if (idEditando !== null) {
 
