@@ -19,11 +19,23 @@ const lucro = document.getElementById("lucro");
 
 // LISTA DE PRODUTOS
 
-let produtos = [];
+let produtos = JSON.parse(localStorage.getItem("produtos")) || [];
 
-let proximoId = 1;
+let proximoId = produtos.length > 0
+    ? Math.max(...produtos.map(function(produto) {
+        return produto.id;
+    })) + 1
+    : 1;
 
 let idEditando = null;
+
+// SALVAR PRODUTOS NO LOCAL STORAGE
+
+function salvarProdutos() {
+
+    localStorage.setItem("produtos", JSON.stringify(produtos));
+
+}
 
 // CADASTRAR PRODUTO
 
@@ -122,7 +134,10 @@ function excluirProduto(id) {
             return produto.id !== id;
         });
 
+        salvarProdutos();
+
         renderizarProdutos();
+        atualizarIndicadores();
 
     }
 
@@ -175,8 +190,14 @@ form.addEventListener("submit", function(event) {
 
     }
 
-    renderizarProdutos();
+    salvarProdutos();
 
-    form.reset();
+    renderizarProdutos();
+    atualizarIndicadores();
+
+form.reset();
 
 });
+
+renderizarProdutos();
+atualizarIndicadores();
